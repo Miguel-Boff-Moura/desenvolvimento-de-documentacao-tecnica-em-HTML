@@ -1,0 +1,184 @@
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Inventário e Documentação de TI</title>
+</head>
+<body>
+    <header id="topo">
+        <h1>Portal de Inventário e Documentação de TI</h1>
+        <p>Sistema centralizado para gestão de infraestrutura, monitoramento e arquitetura semântica.</p>
+    </header>
+
+    <nav>
+        <h2>Navegação do Portal</h2>
+        <ul>
+            <li><a href="#cadastro-ativos">1. Formulário Avançado de Ativos</a></li>
+            <li><a href="#planejamento-rede">2. Tabela Técnica de Endereçamento</a></li>
+            <li><a href="#logs-sistema">3. Documentação de Código e Logs</a></li>
+            <li><a href="#suporte-faq">4. Interatividade e FAQ</a></li>
+        </ul>
+        
+        <h3>Referências Oficiais</h3>
+        <ul>
+            <li><a href="https://developer.mozilla.org/pt-BR/" target="_blank">MDN Web Docs</a></li>
+            <li><a href="https://www.w3.org/" target="_blank">W3C Oficial</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <aside>
+            <h2>Status Rápido do Sistema</h2>
+            <p>
+                Uso de CPU: 
+                <meter value="45" min="0" max="100" low="30" high="85" optimum="20">45%</meter>
+            </p>
+            <p>
+                Uso de RAM: 
+                <meter value="88" min="0" max="100" low="40" high="80" optimum="50">88%</meter>
+            </p>
+            <p>
+                Progresso de Backup em Nuvem: 
+                <progress value="72" max="100">72%</progress>
+            </p>
+            <p>Aviso de Segurança: Vulnerabilidade detectada no IP <mark>10.0.0.55</mark>. Atualização crítica necessária.</p>
+        </aside>
+
+        <section id="cadastro-ativos">
+            <article>
+                <h2>Cadastro de Novos Ativos de Rede</h2>
+                <form action="#" method="POST">
+                    <fieldset>
+                        <legend>Configuração de Entrada de Dados do Equipamento</legend>
+                        
+                        <label for="host">Nome do Host:</label>
+                        <input type="text" id="host" name="host" required><br><br>
+
+                        <label for="ip">Endereço IP:</label> <!-- O padrão usado na especificação 'pattern' é usado para garantir que o usuário informe um endereço IP válido -->
+                        <input type="text" id="ip" name="ip" pattern="^([0-9]{1,3}\.){3}[0-9]{1,3}$" title="Formato exigido: xxx.xxx.xxx.xxx" required><br><br>
+
+                        <label for="memoria">Memória RAM (GB):</label>
+                        <input type="number" id="memoria" name="memoria" min="1" max="1024" required><br><br>
+
+                        <label for="sistema-operacional">Sistema Operacional Padrão:</label>
+                        <select id="sistema-operacional" name="sistema-operacional">
+                            <optgroup label="Grupo Windows">
+                                <option value="win11">Windows 11 Pro</option>
+                                <option value="win10">Windows 10 Pro</option>
+                            </optgroup>
+                            <optgroup label="Grupo Linux">
+                                <option value="ubuntu">Ubuntu</option>
+                                <option value="redhat">Red Hat Enterprise</option>
+                                <option value="zorin">Zorin OS</option>
+                            </optgroup>
+                        </select><br><br>
+
+                        <label for="fabricante">Fabricante do Hardware:</label>
+                        <input type="text" id="fabricante" name="fabricante" list="lista-fabricantes">
+                        <datalist id="lista-fabricantes">
+                            <option value="Dell"></option>
+                            <option value="HP"></option>
+                            <option value="Acer"></option>
+                            <option value="Lenovo"></option>
+                            <option value="Apple"></option>
+                        </datalist><br><br>
+
+                        <button type="submit">Registrar Ativo</button>
+                    </fieldset>
+                </form>
+            </article>
+        </section>
+
+        <section id="planejamento-rede">
+            <article>
+                <h2>Tabela de Planejamento de Rede IP</h2>
+                <table border="5">
+                    <thead>
+                        <tr>
+                            <th>Setor / VLAN</th>
+                            <th>IP Inicial</th>
+                            <th>IP Final</th>
+                            <th>Protocolo e Serviço</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2">VLAN 10 - Administrativo</td>
+                            <td>192.168.10.1</td>
+                            <td>192.168.10.100</td>
+                            <td>IP Dinâmico via <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr></td>
+                        </tr>
+                        <tr>
+                            <td>192.168.10.101</td>
+                            <td>192.168.10.254</td>
+                            <td>IP Fixo (Reserva de Servidores)</td>
+                        </tr>
+                        <tr>
+                            <td>VLAN 20 - Operacional</td>
+                            <td colspan="3">Rede isolada. Planejamento em andamento para implementação de servidores <abbr title="Domain Name System">DNS</abbr> dedicados.</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">Nota: Tabela revisada e auditada de acordo com as políticas de roteamento da empresa.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </article>
+        </section>
+
+        <section id="logs-sistema">
+            <article>
+                <h2>Documentação de Código e Análise de Logs</h2>
+                
+                <h3>Comandos de Limpeza de Cache</h3>
+                <p>Execute o script abaixo no terminal administrativo:</p>
+                <pre><code>
+#!/bin/bash
+# Script para limpar cache de DNS no Linux
+sudo systemd-resolve --flush-caches
+echo "Cache DNS limpo com sucesso."
+                </code></pre>
+
+                <h3>Atalhos e Entradas do Sistema</h3>
+                <p>Para cancelar a execução de um ping contínuo no terminal, utilize as teclas <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+
+                <h3>Log de Simulação de Erro</h3>
+                <p>O último erro crítico do servidor web resultou na seguinte saída:</p>
+                <samp>FATAL ERROR: Conexão recusada na porta 80. Serviço Apache inativo.</samp>
+            </article>
+        </section>
+
+        <section id="suporte-faq">
+            <article>
+                <h2>Suporte Técnico e Topologia</h2>
+
+                <h3>FAQ Interativo</h3>
+                <details>
+                    <summary>O que fazer quando a rede não distribui IPs?</summary> <!-- A tag 'abbr' é usada geralmente para síglas, quando se quer que quando passe o mouse por cima do elemento marcado, ele fique com uma pequena descrição -->
+                    <p>Verifique imediatamente se o serviço <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> está ativo e se o escopo de endereços não está esgotado.</p>
+                </details>
+                <details>
+                    <summary>Como identificar falha na resolução de nomes?</summary>
+                    <p>Faça um teste utilizando o comando ping diretamente para o IP do servidor <abbr title="Domain Name System">DNS</abbr> local.</p>
+                </details>
+
+                <h3>Diagrama Visual</h3>
+                <figure>
+                    <img src="img/diagrama_rede.jpg" width="600" alt="Ilustração da topologia de rede mostrando um roteador central conectado a switches e servidores.">
+                    <figcaption>Figura 1: Topologia Lógica da Rede Corporativa.</figcaption>
+                </figure>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p><a href="#topo">Retornar ao Topo da Página</a></p>
+        <p>
+            &copy; 2026 Portal de Inventário de TI. 
+            Documentação gerada em <time datetime="2026-03-13">13 de Março de 2026</time>.
+        </p>
+    </footer>
+</body>
+</html>
